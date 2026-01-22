@@ -10,8 +10,34 @@
   </div>
 
   <form (ngSubmit)="submitForm()" class="appointment-form">
-    <div class="form-group">
-      <label for="patient">Select Patient *</label>
+    <!-- Patient Selection Type -->
+    <div class="form-group patient-type-selector">
+      <label>Patient Type *</label>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input 
+            type="radio" 
+            name="patientType" 
+            value="registered"
+            [(ngModel)]="patientType"
+            [checked]="patientType === 'registered'">
+          <span>Registered Patient</span>
+        </label>
+        <label class="radio-label">
+          <input 
+            type="radio" 
+            name="patientType" 
+            value="new"
+            [(ngModel)]="patientType"
+            [checked]="patientType === 'new'">
+          <span>New Patient</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Registered Patient Selection -->
+    <div *ngIf="patientType === 'registered'" class="form-group">
+      <label for="patient">Select Registered Patient *</label>
       <select 
         id="patient" 
         [(ngModel)]="formData.patientId" 
@@ -24,6 +50,18 @@
       </select>
     </div>
 
+    <!-- New Patient Name Entry -->
+    <div *ngIf="patientType === 'new'" class="form-group">
+      <label for="patientName">Patient Name *</label>
+      <input 
+        type="text" 
+        id="patientName" 
+        [(ngModel)]="formData.patientName" 
+        name="patientName"
+        placeholder="Enter full name"
+        required>
+    </div>
+
     <div class="form-group">
       <label for="doctor">Select Doctor *</label>
       <select 
@@ -33,7 +71,7 @@
         required>
         <option value="">-- Select a Doctor --</option>
         <option *ngFor="let doctor of doctors" [value]="doctor.id">
-          {{ doctor.name }} ({{ doctor.specialization }}) - ${{ doctor.consultationFee }}
+          {{ doctor.name }} ({{ doctor.specialization }}) - ₹{{ doctor.consultationFee }}
         </option>
       </select>
     </div>

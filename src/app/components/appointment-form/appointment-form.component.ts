@@ -18,8 +18,11 @@ export class AppointmentFormComponent implements OnInit {
   doctors: Doctor[] = [];
   patients: Patient[] = [];
   
+  patientType: 'registered' | 'new' = 'registered';
+  
   formData = {
     patientId: '',
+    patientName: '',
     doctorId: '',
     appointmentDate: '',
     appointmentTime: '',
@@ -51,10 +54,16 @@ export class AppointmentFormComponent implements OnInit {
     this.errorMessage = '';
 
     // Validation
-    if (!this.formData.patientId) {
+    if (this.patientType === 'registered' && !this.formData.patientId) {
       this.errorMessage = 'Please select a patient.';
       return;
     }
+    
+    if (this.patientType === 'new' && !this.formData.patientName.trim()) {
+      this.errorMessage = 'Please enter patient name.';
+      return;
+    }
+    
     if (!this.formData.doctorId) {
       this.errorMessage = 'Please select a doctor.';
       return;
@@ -72,9 +81,14 @@ export class AppointmentFormComponent implements OnInit {
       return;
     }
 
+    // For new patients, create a temporary ID based on current timestamp
+    const patientId = this.patientType === 'registered' 
+      ? parseInt(this.formData.patientId)
+      : Math.floor(Date.now() / 1000);
+
     const appointment = {
       id: 0,
-      patientId: parseInt(this.formData.patientId),
+      patientId: patientId,
       doctorId: parseInt(this.formData.doctorId),
       appointmentDate: this.formData.appointmentDate,
       appointmentTime: this.formData.appointmentTime,
@@ -100,6 +114,7 @@ export class AppointmentFormComponent implements OnInit {
   resetForm(): void {
     this.formData = {
       patientId: '',
+      patientName: '',
       doctorId: '',
       appointmentDate: '',
       appointmentTime: '',

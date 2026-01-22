@@ -51,6 +51,39 @@ h1 {
   font-size: 1rem;
 }
 
+.form-group.patient-type-selector {
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.radio-group {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.radio-label input[type="radio"] {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  accent-color: #667eea;
+}
+
+.radio-label span {
+  color: #333;
+  user-select: none;
+}
+
 .form-group select,
 .form-group input,
 .form-group textarea {
