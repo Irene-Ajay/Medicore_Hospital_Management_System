@@ -4,6 +4,10 @@ A comprehensive, full-featured Hospital Appointment and Patient Management Syste
 
 ## 🎯 Features
 
+## 🚀 Live Demo
+
+👉 [View Live Project](https://irene-ajay.github.io/Medicore_Hospital_Management_System/)
+
 ### Patient Management
 - **View Doctors**: Browse all doctors organized by specialization
 - **Filter Doctors**: Search and filter doctors by medical specialty
