@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build -- --configuration production",
+  "outputDirectory": "./dist/hospital-management/browser",
+  "routes": [
+    {
+      "src": "^/(.*)$",
+      "destination": "/index.html"
+    }
+  ],
+  "env": {
+    "PRODUCTION": {
+      "domains": ["medicode-hospitals.vercel.app"]
+    }
+  }
+}

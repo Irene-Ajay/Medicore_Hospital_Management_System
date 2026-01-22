@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-logo">
+      <a routerLink="/">
+        <i class="hospital-icon">🏥</i> MediCode Hospitals
+      </a>
+    </div>
+    <div class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="nav-menu" [class.active]="isMenuOpen">
+      <a routerLink="/" (click)="closeMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i>🏠</i> Home
+      </a>
+      <a routerLink="/doctors" (click)="closeMenu()" routerLinkActive="active">
+        <i>👨‍⚕️</i> Doctors
+      </a>
+      <a routerLink="/appointment" (click)="closeMenu()" routerLinkActive="active">
+        <i>📅</i> Book Appointment
+      </a>
+      <a routerLink="/patient-dashboard" (click)="closeMenu()" routerLinkActive="active">
+        <i>📋</i> Patient Dashboard
+      </a>
+      <a routerLink="/doctor-dashboard" (click)="closeMenu()" routerLinkActive="active">
+        <i>📊</i> Doctor Dashboard
+      </a>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,64 @@
+<div class="doctor-list-container">
+  <h1>Our Doctors</h1>
+  
+  <div class="filter-section">
+    <label for="specialization">Filter by Specialization:</label>
+    <select 
+      id="specialization"
+      [(ngModel)]="selectedSpecialization" 
+      (change)="filterBySpecialization()"
+      class="filter-select">
+      <option value="">All Specializations</option>
+      <option *ngFor="let spec of specializations" [value]="spec">
+        {{ spec }}
+      </option>
+    </select>
+    <button *ngIf="selectedSpecialization" (click)="clearFilter()" class="clear-btn">
+      Clear Filter
+    </button>
+  </div>
+
+  <div class="doctors-grid">
+    <div *ngFor="let doctor of filteredDoctors" class="doctor-card">
+      <div class="doctor-header">
+        <div class="doctor-avatar">
+          <span>{{ doctor.name.charAt(0) }}</span>
+        </div>
+        <div class="doctor-info">
+          <h3>{{ doctor.name }}</h3>
+          <p class="specialization">{{ doctor.specialization }}</p>
+        </div>
+      </div>
+
+      <div class="doctor-details">
+        <div class="detail-item">
+          <span class="label">Email:</span>
+          <span class="value">{{ doctor.email }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Phone:</span>
+          <span class="value">{{ doctor.phone }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Consultation Fee:</span>
+          <span class="value">${{ doctor.consultationFee }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Available Days:</span>
+          <span class="value">{{ doctor.availability.join(', ') }}</span>
+        </div>
+        <div class="bio">
+          <p>{{ doctor.bio }}</p>
+        </div>
+      </div>
+
+      <div class="doctor-actions">
+        <button class="book-btn">Book Appointment</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredDoctors.length === 0" class="no-doctors">
+    <p>No doctors found for the selected specialization.</p>
+  </div>
+</div>

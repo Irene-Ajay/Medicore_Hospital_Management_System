@@ -1,0 +1,143 @@
+<div class="patient-dashboard-container">
+  <h1>Patient Dashboard</h1>
+
+  <div class="dashboard-content">
+    <div class="patient-selector">
+      <h2>Select Patient</h2>
+      <div class="patient-list">
+        <div 
+          *ngFor="let patient of patients" 
+          class="patient-item"
+          [class.active]="selectedPatient?.id === patient.id"
+          (click)="selectPatient(patient)">
+          <div class="patient-avatar">
+            {{ patient.name.charAt(0) }}
+          </div>
+          <div class="patient-info">
+            <p class="name">{{ patient.name }}</p>
+            <p class="id">ID: {{ patient.id }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="appointment-section">
+      <div *ngIf="selectedPatient" class="patient-details-card">
+        <h2>Patient Information</h2>
+        <div class="details-grid">
+          <div class="detail">
+            <span class="label">Name:</span>
+            <span class="value">{{ selectedPatient.name }}</span>
+          </div>
+          <div class="detail">
+            <span class="label">Email:</span>
+            <span class="value">{{ selectedPatient.email }}</span>
+          </div>
+          <div class="detail">
+            <span class="label">Phone:</span>
+            <span class="value">{{ selectedPatient.phone }}</span>
+          </div>
+          <div class="detail">
+            <span class="label">Date of Birth:</span>
+            <span class="value">{{ selectedPatient.dateOfBirth }}</span>
+          </div>
+          <div class="detail">
+            <span class="label">Gender:</span>
+            <span class="value">{{ selectedPatient.gender }}</span>
+          </div>
+          <div class="detail">
+            <span class="label">Blood Group:</span>
+            <span class="value">{{ selectedPatient.bloodGroup }}</span>
+          </div>
+          <div class="detail">
+            <span class="label">Medical History:</span>
+            <span class="value">{{ selectedPatient.medicalHistory || 'None' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="appointments-container">
+        <div class="appointments-section">
+          <h2>Upcoming Appointments</h2>
+          <div *ngIf="upcomingAppointments.length === 0" class="no-appointments">
+            <p>No upcoming appointments scheduled.</p>
+          </div>
+          <div *ngFor="let item of upcomingAppointments" class="appointment-card">
+            <div class="appointment-header">
+              <span class="date">{{ item.appointment.appointmentDate }}</span>
+              <span class="time">{{ item.appointment.appointmentTime }}</span>
+            </div>
+            <div class="appointment-details">
+              <div class="detail">
+                <span class="label">Doctor:</span>
+                <span class="value">{{ item.doctor?.name }}</span>
+              </div>
+              <div class="detail">
+                <span class="label">Specialization:</span>
+                <span class="value">{{ item.doctor?.specialization }}</span>
+              </div>
+              <div class="detail">
+                <span class="label">Reason:</span>
+                <span class="value">{{ item.appointment.reason }}</span>
+              </div>
+              <div class="detail">
+                <span class="label">Status:</span>
+                <span class="value status" [class]="'status-' + item.appointment.status">
+                  {{ item.appointment.status }}
+                </span>
+              </div>
+              <div class="detail">
+                <span class="label">Notes:</span>
+                <span class="value">{{ item.appointment.notes || 'N/A' }}</span>
+              </div>
+            </div>
+            <div class="appointment-actions">
+              <button 
+                (click)="cancelAppointment(item.appointment.id)" 
+                class="cancel-btn">
+                Cancel Appointment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="appointments-section">
+          <h2>Completed Appointments</h2>
+          <div *ngIf="completedAppointments.length === 0" class="no-appointments">
+            <p>No completed appointments yet.</p>
+          </div>
+          <div *ngFor="let item of completedAppointments" class="appointment-card completed">
+            <div class="appointment-header">
+              <span class="date">{{ item.appointment.appointmentDate }}</span>
+              <span class="time">{{ item.appointment.appointmentTime }}</span>
+            </div>
+            <div class="appointment-details">
+              <div class="detail">
+                <span class="label">Doctor:</span>
+                <span class="value">{{ item.doctor?.name }}</span>
+              </div>
+              <div class="detail">
+                <span class="label">Specialization:</span>
+                <span class="value">{{ item.doctor?.specialization }}</span>
+              </div>
+              <div class="detail">
+                <span class="label">Reason:</span>
+                <span class="value">{{ item.appointment.reason }}</span>
+              </div>
+              <div class="detail">
+                <span class="label">Status:</span>
+                <span class="value status" [class]="'status-' + item.appointment.status">
+                  {{ item.appointment.status }}
+                </span>
+              </div>
+              <div class="detail">
+                <span class="label">Notes:</span>
+                <span class="value">{{ item.appointment.notes || 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
